@@ -1,4 +1,12 @@
 # Simulating Observations
+## 0. Info
+```
+/scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
+/scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run/tools
+/scratch4/NCEPDEV/stmp3/Donald.E.Lippi/fv3gfs_dl2rw/@CDUMP@.t00z.@PDY@.atm.nemsio/
+/NCEPDEV/emc-meso/5year/Donald.E.Lippi/rw_FV3GFS/drwsim_obs/simbufr_nexrad_2018092300-2018093000.tar
+```
+
 
 ## 1. Set up the simulator.
 
@@ -31,8 +39,8 @@ diagverbose=1,
 
 radarcsv='radar_sim_dev.csv',
 
-#!from: WSR-88D Volume Coverage Pattern (VCP) Improvement Initiatives
-#!vcpid options: 11,12,21,31,32,35,80,90,121,211,212,215,221,998,999
+!from: WSR-88D Volume Coverage Pattern (VCP) Improvement Initiatives
+!vcpid options: 11,12,21,31,32,35,80,90,121,211,212,215,221,998,999
 vcpid=212,
 /
 
@@ -80,3 +88,10 @@ Four new directories are created:
 * `simsetup` [contains the setup scripts for each analysis time.]
 * `simnml` [contains the namelists for each analysis time.]
 * `simlog` [contains the log files.]
+
+## 3. Archive
+
+```
+cd /scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
+htar -cvf /NCEPDEV/emc-meso/5year/Donald.E.Lippi/rw_FV3GFS/drwsim_obs/simbufr_nexrad_2018092300-2018093000.tar simbufr
+```
