@@ -66,7 +66,7 @@ filename_tm00='@filename_tm00@',
 /
 ```
 
-### Download Nature simulation files.
+### Download Nature simulation files. [THIS STEP HAS BEEN INCORPORATED IN THE RUN SIMULATOR STEP]
 ``` diff
 cd /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run/tools
 vi getNatureFiles.ksh
