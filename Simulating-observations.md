@@ -1,9 +1,9 @@
 # Simulating Observations
 ## 0. Info
 ```
-/scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
-/scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run/tools
-/scratch4/NCEPDEV/stmp3/Donald.E.Lippi/fv3gfs_dl2rw/@CDUMP@.t00z.@PDY@.atm.nemsio/
+/scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
+/scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run/tools
+/scratch2/NCEPDEV/stmp3/Donald.E.Lippi/fv3gfs_dl2rw/@CDUMP@.t00z.@PDY@.atm.nemsio/
 /NCEPDEV/emc-meso/5year/Donald.E.Lippi/rw_FV3GFS/drwsim_obs/simbufr_nexrad_2018092300-2018093000.tar
 ```
 
@@ -11,7 +11,7 @@
 ## 1. Set up the simulator.
 
 ``` diff
-cd /scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
+cd /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
 vi namelist
 
 &drw
@@ -55,14 +55,14 @@ check_err=.false.,  ! check the simulated error mean and standard deviation.
 /
 
 &NIO
-datapath='/scratch4/NCEPDEV/stmp3/Donald.E.Lippi/fv3gfs_dl2rw/@CDUMP@.t00z.@PDY@.atm.nemsio/'
+datapath='/scratch2/NCEPDEV/stmp3/Donald.E.Lippi/fv3gfs_dl2rw/@CDUMP@.t00z.@PDY@.atm.nemsio/'
 filename6='@filename6@',
 /
 ```
 
 ### Download Nature simulation files.
 ``` diff
-cd /scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run/tools
+cd /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run/tools
 vi getNatureFiles.ksh
 + valtime=2018092300 #20180923-20180930
 
@@ -71,7 +71,7 @@ ksh getNatureFiles.ksh
 
 ### Run the simulator
 ``` diff
-cd /scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
+cd /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
 vi run.ksh
 + FHMIN_GFS=0  # 0,24,48,72, 96,120,144,168
 + FHMAX_GFS=23  #23,47,71,95,119,143,167,171
@@ -92,6 +92,6 @@ Four new directories are created:
 ## 3. Archive
 
 ```
-cd /scratch4/NCEPDEV/fv3-cam/save/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
+cd /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
 htar -cvf /NCEPDEV/emc-meso/5year/Donald.E.Lippi/rw_FV3GFS/drwsim_obs/simbufr_nexrad_2018092300-2018093000.tar simbufr
 ```
