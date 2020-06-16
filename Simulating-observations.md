@@ -65,32 +65,27 @@ filename_tm00='@filename_tm00@',
 !filename_tm05='@filename_tm05@',
 /
 ```
-
-### Download Nature simulation files. [THIS STEP HAS BEEN INCORPORATED IN THE RUN SIMULATOR STEP]
-``` diff
-cd /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run/tools
-vi getNatureFiles.ksh
-+ valtime=2018092300 #20180923-20180930
-
-ksh getNatureFiles.ksh
-```
-
-### Run the simulator
+### Run the simulator & download nature simulation files.
 ``` diff
 cd /scratch2/NCEPDEV/fv3-cam/Donald.E.Lippi/PhD-globalOSSE/obssim/fortran/run
 vi run.ksh
-+ FHMIN_GFS=0  # 0,24,48,72, 96,120,144,168
-+ FHMAX_GFS=23  #23,47,71,95,119,143,167,171
-+ FHOUT_GFS=1
-+ FHOUT_GDAS=1
-
-ksh run.ksh
+#### METHOD 2 ##########
+tasks=""
+tasks="getNatureFiles000-023_0923.ksh                    "
+#tasks="getNatureFiles024-047_0924.ksh run000-023_0923.ksh"
+#tasks="getNatureFiles048-071_0925.ksh run024-047_0924.ksh"
+#tasks="getNatureFiles072-095_0926.ksh run048-071_0925.ksh"
+#tasks="getNatureFiles096-119_0927.ksh run072-095_0926.ksh"
+#tasks="getNatureFiles120-143_0928.ksh run096-119_0927.ksh"
+#tasks="getNatureFiles144-167_0929.ksh run120-143_0928.ksh"
+#tasks="getNatureFiles168-171_0930.ksh run144-167_0929.ksh"
+#tasks="                               run168-171_0930.ksh"
 ```
-Run time: [00:35 min]
 
 ## 2. Output
 Four new directories are created:
-* `simbufr` [contains the observation bufr files.]
+* `simbufr` [contains the observation bufr files. - not used]
+* `simf90` [contains the observation fort files files.]
 * `simsetup` [contains the setup scripts for each analysis time.]
 * `simnml` [contains the namelists for each analysis time.]
 * `simlog` [contains the log files.]
